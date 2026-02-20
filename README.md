@@ -280,3 +280,32 @@ This is a Proof of Concept. Feel free to fork and modify for your needs.
 For issues or questions, please check:
 - [Google Drive API Documentation](https://developers.google.com/drive/api)
 - [Google OAuth2 Documentation](https://developers.google.com/identity/protocols/oauth2)
+
+  ## Google Drive API Limits and Cost
+
+This application uses the Google Drive API for file uploads and periodic synchronization.
+
+### Google Drive API Usage Limits
+
+Google Drive API applies quota limits per user and per project:
+
+- **Queries per 100 seconds per user:** 1,000 requests
+- **Queries per 100 seconds per project:** 10,000 requests
+- **Daily upload limit:** 750 GB per user per day
+- **Maximum file size:** Up to 5 TB per file
+
+Official documentation:
+https://developers.google.com/drive/api/guides/limits
+
+---
+
+### Cost After Exceeding Limits
+
+- Google Drive API usage is **free within default quota limits**.
+- If quota limits are exceeded, requests may be **rate limited or rejected** (HTTP 403 / 429 errors).
+- Google does **not charge per API request** under normal usage.
+- Costs occur only if additional Google Cloud services or expanded quotas are enabled for the project.
+
+Pricing reference:
+https://cloud.google.com/pricing
+
